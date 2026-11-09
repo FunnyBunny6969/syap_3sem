@@ -262,9 +262,7 @@
                     name: projectName,
                     version,
                     authors: [
-                        // Шаг 1: Забираем первый элемент массива целиком в переменную firstAuthor
                         firstAuthor,
-                        // Шаг 2: Собираем ВСЕ остальное (начиная со 2-го автора) в массив otherAuthors
                         ...otherAuthors
                     ]
                 },
@@ -293,8 +291,7 @@
             }
         } = data;
 
-        // Шаг 3: Так как ТЗ требует вытащить имя, email и telegram первого автора ИМЕННО из первого автора,
-        // мы деструктурируем созданную выше переменную firstAuthor.
+
         const {
             profile: {
                 name: firstAuthorName,
