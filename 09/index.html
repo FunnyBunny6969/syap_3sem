@@ -1,11 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>==LAB9==</title>
+  <meta charset="UTF-8">
+  <title>LAB09</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <script src="script.js"></script>
+
+  <header class="header">
+    <h1>[ SOUNDWAVE_98 ]</h1>
+    <div class="controls">
+      <input type="text" id="search-input" placeholder="ПОИСК...">
+      <select id="genre-filter">
+        <option value="all">ВСЕ ЖАНРЫ</option>
+        <option value="Electronic">ELECTRONIC</option>
+        <option value="Rock">ROCK</option>
+        <option value="Pop">POP</option>
+        <option value="Indie">INDIE</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>КАТАЛОГ</h2>
+        <span id="catalog-count"></span>
+      </div>
+      <div id="catalog-list" class="catalog-grid"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-header">
+        <h2>МОЙ ПЛЕЙЛИСТ</h2>
+      </div>
+      <div class="playlist-stats">
+        <span id="playlist-count">ТРЕКОВ: 0</span>
+        <span id="playlist-duration">ВРЕМЯ: 00:00</span>
+      </div>
+      <ul id="playlist-list" class="playlist-items"></ul>
+    </aside>
+  </main>
+
+  <footer class="player-bar">
+    <div id="player-status">Статус: Пауза | Трек: M83 - Midnight City | Громкость: 50%</div>
+    <div class="player-controls">
+      <button type="button">|&lt;</button>
+      <button type="button">&gt;</button>
+      <button type="button">&gt;|</button>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
