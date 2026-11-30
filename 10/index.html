@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LAB10 - SOUNDWAVE_98</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header class="header">
@@ -56,12 +58,13 @@
         <div class="player-controls">
             <label class="volume-control">
                 ГРОМКОСТЬ:
-                <input type="range" id="volume-slider" min="0" max="100" value="50">
+                <input type="range" id="volume-slider" min="0" max="100" value="50" autocomplete="off">
                 <span id="volume-value">50%</span>
             </label>
-            <button type="button" id="prev-btn">Предыдущая</button>
-            <button type="button" id="play-pause-btn">Воспроизвести</button>
-            <button type="button" id="next-btn">Следующая</button>
+            <button type="button" id="prev-btn">|&lt;</button>
+            <button type="button" id="play-pause-btn">&gt;</button>
+            <button type="button" id="next-btn">&gt;|</button>
+
         </div>
     </footer>
 
@@ -69,4 +72,5 @@
     <script src="script.js"></script>
     <script src="new.js"></script>
 </body>
+
 </html>

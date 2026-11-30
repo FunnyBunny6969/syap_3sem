@@ -95,11 +95,13 @@ button:active {
     font-size: 1rem;
 }
 
+
 .catalog-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 12px;
 }
+
 
 .track-card {
     display: flex;
@@ -152,6 +154,7 @@ button:active {
 .track-actions button {
     flex: 1;
 }
+
 
 .playlist-stats {
     display: flex;
@@ -208,11 +211,15 @@ button:active {
 }
 
 /* Фиксируем ширину кнопки "Воспроизвести" / "Пауза", чтобы панель не дёргалась */
-#play-pause-btn {
-    width: 15ch;
+/* Кнопки управления плеером в стиле железного магнитофона 90-х */
+#prev-btn,
+#play-pause-btn,
+#next-btn {
+    width: 48px;
     text-align: center;
+    padding: 4px 0;
+    letter-spacing: 1px;
 }
-
 
 .volume-control {
     display: flex;
@@ -248,7 +255,8 @@ button:active {
 .volume-control input[type="range"]::-webkit-slider-runnable-track {
     width: 100%;
     height: 8px;
-    background: #008000; /* Тёмно-зелёная полоса без выпирающих рамок */
+    background: #008000;
+    /* Тёмно-зелёная полоса без выпирающих рамок */
     border: none;
 }
 

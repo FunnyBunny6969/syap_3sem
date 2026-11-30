@@ -141,7 +141,7 @@ function createTrackCard(track) {
 
     const playBtn = document.createElement('button');
     playBtn.type = 'button';
-    playBtn.textContent = 'Воспроизвести';
+    playBtn.textContent = 'Играть';
     playBtn.dataset.action = 'play'; // Для делегирования в ЛР №10
 
     const addBtn = document.createElement('button');
@@ -211,7 +211,7 @@ function renderPlaylist(playlist) {
 
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
-        removeBtn.textContent = 'Удалить';
+        removeBtn.textContent = 'X';
         removeBtn.dataset.action = 'remove'; // Для делегирования в ЛР №10
 
         item.append(info, removeBtn);

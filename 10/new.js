@@ -94,7 +94,7 @@ function updatePlayerUI() {
     const playPauseBtn = document.getElementById('play-pause-btn');
 
     statusEl.textContent = player.status;
-    playPauseBtn.textContent = player.isPlaying ? 'Пауза' : 'Воспроизвести';
+    playPauseBtn.textContent = player.isPlaying ? '||' : '>';
 }
 
 // ============================================================================
