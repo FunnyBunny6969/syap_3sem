@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB10 - SOUNDWAVE_98</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <h1>[ SOUNDWAVE_98 ]</h1>
+        <div class="controls">
+            <input type="text" id="search-input" placeholder="Поиск трека или артиста...">
+            <select id="genre-select">
+                <option value="all">ВСЕ ЖАНРЫ</option>
+                <option value="Electronic">ELECTRONIC</option>
+                <option value="Rock">ROCK</option>
+                <option value="Pop">POP</option>
+                <option value="Indie">INDIE</option>
+            </select>
+            <select id="sort-select">
+                <option value="default">БЕЗ СОРТИРОВКИ</option>
+                <option value="title">ПО НАЗВАНИЮ</option>
+                <option value="duration">ПО ДЛИТЕЛЬНОСТИ</option>
+            </select>
+        </div>
+    </header>
+
+    <main class="layout">
+        <!-- Каталог -->
+        <section class="panel">
+            <div class="panel-header">
+                <h2>КАТАЛОГ</h2>
+                <span id="catalog-count">ВСЕГО: 0</span>
+            </div>
+            <div id="catalog-list" class="catalog-grid"></div>
+        </section>
+
+        <!-- Плейлист -->
+        <aside class="panel">
+            <div class="panel-header">
+                <h2>МОЙ ПЛЕЙЛИСТ</h2>
+            </div>
+            <div class="playlist-stats">
+                <span id="playlist-count">ТРЕКОВ: 0</span>
+                <span id="playlist-duration">ВРЕМЯ: 00:00</span>
+            </div>
+            <ul id="playlist-list" class="playlist-items"></ul>
+        </aside>
+    </main>
+
+    <!-- Нижняя панель проигрывателя -->
+    <footer class="player-bar">
+        <div id="player-status">Статус: Ожидание</div>
+        <div class="player-controls">
+            <label class="volume-control">
+                ГРОМКОСТЬ:
+                <input type="range" id="volume-slider" min="0" max="100" value="50">
+                <span id="volume-value">50%</span>
+            </label>
+            <button type="button" id="prev-btn">Предыдущая</button>
+            <button type="button" id="play-pause-btn">Воспроизвести</button>
+            <button type="button" id="next-btn">Следующая</button>
+        </div>
+    </footer>
+
+    <!-- Сначала подключаем базу из 9-й лабы, затем события из 10-й -->
+    <script src="script.js"></script>
+    <script src="new.js"></script>
+</body>
+</html>

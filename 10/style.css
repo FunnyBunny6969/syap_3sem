@@ -1,0 +1,297 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border-radius: 0 !important;
+}
+
+body {
+    font-family: "Courier New", Courier, monospace;
+    background-color: #c0c0c0;
+    color: #000000;
+    padding: 12px 12px 70px;
+}
+
+.header,
+.panel,
+.track-card,
+.player-bar {
+    background-color: #dcdcdc;
+    border: 2px solid #000000;
+    box-shadow: 4px 4px 0 #000000;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    background-color: #000080;
+    color: #ffffff;
+}
+
+.header h1 {
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+input,
+select,
+button {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 4px 8px;
+    border: 2px solid #000000;
+    background-color: #ffffff;
+    color: #000000;
+}
+
+button {
+    background-color: #c0c0c0;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:active {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+.panel {
+    padding: 12px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #000000;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+}
+
+.panel-header h2 {
+    font-size: 1rem;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.track-card {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    background-color: #eeeeee;
+    box-shadow: 2px 2px 0 #000000;
+}
+
+.track-cover {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border: 2px solid #000000;
+    margin-bottom: 8px;
+    filter: contrast(1.1);
+}
+
+.track-cover--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #808080;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.track-title {
+    font-size: 1rem;
+    margin-bottom: 2px;
+}
+
+.track-artist {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.track-meta {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.track-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 6px;
+}
+
+.track-actions button {
+    flex: 1;
+}
+
+.playlist-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #000000;
+}
+
+.playlist-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.playlist-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px;
+    border: 1px solid #000000;
+    background-color: #ffffff;
+    font-size: 0.85rem;
+}
+
+.empty-message {
+    padding: 16px 0;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.player-bar {
+    position: fixed;
+    bottom: 8px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 8px 14px;
+    background-color: #000000;
+    color: #00ff00;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Фиксируем ширину кнопки "Воспроизвести" / "Пауза", чтобы панель не дёргалась */
+#play-pause-btn {
+    width: 15ch;
+    text-align: center;
+}
+
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    margin-right: 8px;
+}
+
+/* Фиксируем ширину под 4 символа ("100%"), чтобы ползунок не дёргался */
+#volume-value {
+    display: inline-block;
+    width: 4ch;
+    text-align: right;
+    font-weight: bold;
+}
+
+/* Ретро-полоса громкости в стиле 90-х */
+.volume-control input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 110px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+/* Сама дорожка (Chrome / Edge / Safari) */
+.volume-control input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 8px;
+    background: #008000; /* Тёмно-зелёная полоса без выпирающих рамок */
+    border: none;
+}
+
+/* Квадратный бегунок (Chrome / Edge / Safari) */
+.volume-control input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 20px;
+    margin-top: -6px;
+    background: #c0c0c0;
+    /* Классическая объёмная рамка Win98 без теней */
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    cursor: pointer;
+}
+
+.volume-control input[type="range"]::-webkit-slider-thumb:active {
+    background: #00ff00;
+}
+
+/* Дорожка для Firefox */
+.volume-control input[type="range"]::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    background: #008000;
+    border: none;
+}
+
+/* Квадратный бегунок для Firefox */
+.volume-control input[type="range"]::-moz-range-thumb {
+    width: 12px;
+    height: 20px;
+    background: #c0c0c0;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    cursor: pointer;
+}
+
+.volume-control input[type="range"]::-moz-range-thumb:active {
+    background: #00ff00;
+}
